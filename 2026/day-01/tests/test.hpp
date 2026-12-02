@@ -2,7 +2,7 @@
 
 // Minimal dependency-free test harness.
 //
-//   TEST(name) { EXPECT_EQ(actual, expected); }
+//   TEST(suite, name) { EXPECT_EQ(actual, expected); }
 //
 // Tests self-register at static-init time; tests/main.cpp runs them all.
 
@@ -47,14 +47,11 @@ void expect_eq(const A& actual, const E& expected, std::string_view expr,
 
 } // namespace test
 
-#define TEST_CONCAT_(a, b) a##b
-#define TEST_CONCAT(a, b) TEST_CONCAT_(a, b)
-
-#define TEST(name)                                                              \
-    static void TEST_CONCAT(test_fn_, name)();                                  \
-    static const ::test::Registrar TEST_CONCAT(test_reg_, name){                \
-        #name, TEST_CONCAT(test_fn_, name)};                                    \
-    static void TEST_CONCAT(test_fn_, name)()
+#define TEST(suite, name)                                                       \
+    static void test_fn_##suite##_##name();                                     \
+    static const ::test::Registrar test_reg_##suite##_##name{                   \
+        #suite "." #name, test_fn_##suite##_##name};                            \
+    static void test_fn_##suite##_##name()
 
 #define EXPECT_EQ(actual, expected) \
     ::test::expect_eq((actual), (expected), #actual ", " #expected)

@@ -29,10 +29,10 @@ constexpr std::string_view example = R"(
 
 } // namespace
 
-TEST(part1_example) {
+TEST(part1, example) {
     EXPECT_EQ(day01::part1(example), 186276);
 }
 
-TEST(part2_example) {
+TEST(part2, example) {
     EXPECT_EQ(day01::part2(example), 193050);
 }
