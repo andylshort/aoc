@@ -69,6 +69,9 @@ std::int64_t part2(std::string_view input) {
 
             int dr = r2 - r1;
             int dc = c2 - c1;
+
+            // If c3 would be off the left edge, we don't bother
+            if (dr > c1) break;
             if (dc <= 0) continue;
 
             int r3 = r1 + dc, c3 = c1 - dr, r4 = r2 + dc, c4 = c2 - dr;
