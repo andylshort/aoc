@@ -5,7 +5,6 @@
 #include <queue>
 #include <set>
 #include <string_view>
-#include <tuple>
 #include <variant>
 #include <vector>
 
@@ -98,33 +97,23 @@ std::int64_t part2(std::string_view input) {
     }
 
     std::set<std::int64_t> seen_numbers{0};
-    std::queue<std::tuple<std::vector<Button>, int>> button_chains;
+    std::queue<std::int64_t> to_visit;
 
     for (const auto& first_button : first_buttons) {
         if (const auto* a = std::get_if<Append>(&first_button)) {
-            button_chains.push(
-                std::make_tuple(
-                    std::vector<Button>{ first_button },
-                    a->value
-                )
-            );
+            to_visit.push(a->value);
             seen_numbers.insert(a->value);
         }
         if (const auto* r = std::get_if<Replace>(&first_button)) {
             int num = r->from == '0' ? r->to - '0' : 0;
             seen_numbers.insert(num);
-            button_chains.push(
-                std::make_tuple(
-                    std::vector<Button>{ first_button },
-                    num
-                )
-            );
+            to_visit.push(num);
         }
     }
 
-    while (!button_chains.empty() && seen_numbers.size() <= 9999) {
-        auto [chain, num] = std::move(button_chains.front());
-        button_chains.pop();
+    while (!to_visit.empty() && seen_numbers.size() <= 9999) {
+        const auto num = to_visit.front();
+        to_visit.pop();
 
         for (const auto& button : buttons) {
             std::int64_t new_num = num;
@@ -177,9 +166,7 @@ std::int64_t part2(std::string_view input) {
 
             seen_numbers.insert(new_num);
 
-            auto new_chain = chain;
-            new_chain.push_back(button);
-            button_chains.push(std::make_tuple(new_chain, new_num));
+            to_visit.push(new_num);
         }
     }
 
