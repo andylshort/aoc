@@ -52,8 +52,9 @@ std::int64_t part1(std::string_view input) {
 }
 
 std::int64_t part2(std::string_view input) {
-    (void)input;
-    return -1;
+    std::string one_line { input };
+    std::erase(one_line, '\n');
+    return calculate_min_instructions(one_line);
 }
 
 } // namespace day04
