@@ -19,10 +19,15 @@ struct Case {
     std::function<void()> fn;
 };
 
+// Tests register themselves from global constructors (see TEST below), and the
+// registry lives until exit: both are deliberate, so silence clang about them.
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wexit-time-destructors"
 inline std::vector<Case>& registry() {
     static std::vector<Case> cases;
     return cases;
 }
+#pragma clang diagnostic pop
 
 inline int& failures() {
     static int count = 0;
@@ -49,8 +54,11 @@ void expect_eq(const A& actual, const E& expected, std::string_view expr,
 
 #define TEST(suite, name)                                                       \
     static void test_fn_##suite##_##name();                                     \
+    _Pragma("clang diagnostic push")                                            \
+    _Pragma("clang diagnostic ignored \"-Wglobal-constructors\"")               \
     static const ::test::Registrar test_reg_##suite##_##name{                   \
         #suite "." #name, test_fn_##suite##_##name};                            \
+    _Pragma("clang diagnostic pop")                                             \
     static void test_fn_##suite##_##name()
 
 #define EXPECT_EQ(actual, expected) \

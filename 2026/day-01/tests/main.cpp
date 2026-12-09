@@ -4,7 +4,7 @@
 #include <print>
 
 int main() {
-    int failed_cases = 0;
+    std::size_t failed_cases = 0;
     for (const auto& [name, fn] : test::registry()) {
         const int before = test::failures();
         fn();

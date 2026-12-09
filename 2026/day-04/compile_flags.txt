@@ -1,7 +1,9 @@
 -std=c++23
--Wall
--Wextra
--Wpedantic
--Wconversion
--Wshadow
+-Weverything
+-Wno-c++98-compat-pedantic
+-Wno-pre-c++14-compat-pedantic
+-Wno-pre-c++17-compat-pedantic
+-Wno-pre-c++20-compat-pedantic
+-Wno-pre-c++23-compat-pedantic
+-Wno-unsafe-buffer-usage
 -Isrc

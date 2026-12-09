@@ -10,9 +10,7 @@
 
 #include "buttons.hpp"
 
-#include <iostream>
-
-namespace day05 {
+namespace {
 
 std::int64_t toOctalInt(std::int64_t n) {
     std::int64_t octal = 0;
@@ -26,6 +24,10 @@ std::int64_t toOctalInt(std::int64_t n) {
 
     return octal;
 }
+
+} // namespace
+
+namespace day05 {
 
 // Used for populating the visitor pattern
 template <typename... Fs>

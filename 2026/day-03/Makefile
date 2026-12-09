@@ -1,5 +1,22 @@
-CXX      ?= g++
-CXXFLAGS := -std=c++23 -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Isrc -MMD -MP
+# clang++ by default, since -Weverything is clang-only; `make CXX=...` still
+# overrides. (`CXX ?= ...` would never apply: make predefines CXX.)
+ifeq ($(origin CXX),default)
+CXX := clang++
+endif
+
+# Every warning, minus the ones that don't fit a C++23-only codebase:
+#  - *compat*: complaints that code won't compile under older standards;
+#  - unsafe-buffer-usage: flags normal idioms such as
+#    std::from_chars(s.data(), s.data() + s.size(), ...).
+WARNINGS := -Weverything -Werror \
+            -Wno-c++98-compat-pedantic \
+            -Wno-pre-c++14-compat-pedantic \
+            -Wno-pre-c++17-compat-pedantic \
+            -Wno-pre-c++20-compat-pedantic \
+            -Wno-pre-c++23-compat-pedantic \
+            -Wno-unsafe-buffer-usage
+
+CXXFLAGS := -std=c++23 $(WARNINGS) -Isrc -MMD -MP
 
 RELEASE_FLAGS := -O3 -march=native -DNDEBUG
 DEBUG_FLAGS   := -O0 -g3 -fno-omit-frame-pointer -D_GLIBCXX_ASSERTIONS
