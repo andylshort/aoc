@@ -36,5 +36,7 @@ int main(int argc, char** argv) {
     const std::string input = read_file(path);
 
     run("Part 1", day06::part1, input);
-    run("Part 2", day06::part2, input);
+    run("Part 2", [](std::string_view in) {
+        return day06::part2(in, {{{47, 30}, {29, 59}, {56, 35}}}, 2026);
+    }, input);
 }
